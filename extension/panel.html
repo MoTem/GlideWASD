@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GlideWASD</title>
+<link rel="stylesheet" href="panel.css">
+<body>
+<div class="shell">
+<header><img src="icons/glide.svg" alt="" width="35" height="35"><h1>Glide<span>WASD</span></h1><label class="power"><span id="state">On</span><input id="power" type="checkbox" role="switch" aria-label="Enable GlideWASD globally"></label></header>
+<nav aria-label="Settings"><button data-view="control" aria-pressed="true">Controls</button><button data-view="sites">Blocked</button><button data-view="shortcuts">Shortcuts</button></nav>
+<main>
+<section id="permission" hidden><strong>Website access needed</strong><p>Allow GlideWASD to handle scrolling on normal web pages.</p><button id="grant" class="primary">Grant website access</button></section>
+<section id="current">
+<div class="line"><span id="monogram" aria-hidden="true"></span><div class="grow"><strong id="domain">Checking site…</strong><small id="status"></small></div><button id="quick" class="primary" disabled>Block site</button></div>
+</section>
+<div id="control">
+<section>
+<div class="line"><h2>Scrolling</h2><div class="segment"><button id="manual">Manual</button><button id="auto">Auto</button></div></div>
+<div class="track"><label for="step">Distance per press</label><output id="stepValue" for="step"></output>
+<input id="step" type="range" min="25" max="1000" step="25"></div>
+<div class="track"><label for="rate">Auto-scroll speed</label><output id="rateValue" for="rate"></output>
+<input id="rate" type="range" min="0" max="1000"></div>
+<div class="line muted"><span><kbd id="minus"></kbd> Slower &nbsp; <kbd id="plus"></kbd> Faster</span><button class="link" id="resetSpeed">Reset speeds</button></div>
+</section>
+<section>
+<label class="line">Smooth manual scrolling<input type="checkbox" role="switch" id="smooth"></label>
+<label class="line">Show on-page hints<input type="checkbox" role="switch" id="hints"></label>
+</section>
+<p id="guide"></p>
+<details><summary>Advanced controls</summary>
+<section>
+<label class="line" id="siteRow">Separate speeds for this site<input role="switch" type="checkbox" id="localSpeed"></label>
+<label class="line">Pause during games and pointer lock<input role="switch" type="checkbox" id="game"></label>
+<div class="track"><label for="boost">Hold-to-scroll acceleration</label><output id="boostValue" for="boost"></output><input type="range" min="0" max="100" step="5" id="boost"></div>
+<small>Acceleration increases the manual distance over one second of holding a key. Game protection ignores full-screen canvases and pointer lock.</small>
+</section></details>
+</div>
+<div id="sites" hidden>
+<section id="rulebook">
+<h2 id="listTitle">Blocked websites</h2>
+<p>Shortcuts work everywhere except these sites. Blocking a domain includes its subdomains.</p>
+<form id="addSite"><div class="line"><input type="text" id="address" autocomplete="off" placeholder="Paste a URL or type a domain" aria-label="Website address" required><button class="primary">Block</button></div>
+<label class="check"><input type="checkbox" id="exact"> Only this hostname</label>
+<small id="normalized"></small></form>
+<input type="search" id="filter" placeholder="Find a website" aria-label="Find a website">
+<div id="entries"></div>
+</section>
+<p>Your blocklist stays in this Firefox profile.</p>
+</div>
+<div id="shortcuts" hidden>
+<section><h2>Movement</h2><div id="pad"></div><p id="prompt">Choose a key, then press its replacement. Esc cancels.</p></section>
+<section id="bindings"></section>
+<button id="resetKeys" class="link">Restore default shortcuts</button>
+</div>
+<div id="notice" role="status" aria-live="polite"></div>
+<details id="tools"><summary>Settings &amp; backup</summary>
+<div class="line"><button id="export">Export</button><button id="import">Import</button><button id="reset">Reset all</button></div>
+<input type="file" accept=".json,application/json" hidden id="file">
+<p>Backups include your blocklist and site speed profiles. Keep them private.</p><footer>GlideWASD <span id="version"></span></footer></details>
+</main>
+</div>
+<script src="model.js"></script><script src="sites.js"></script><script src="panel.js"></script>
+</body></html>
+

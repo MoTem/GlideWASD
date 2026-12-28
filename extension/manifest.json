@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "GlideWASD",
+  "version": "1.0.3",
+  "description": "Scroll with WASD keys in Firefox. Adjust auto-scroll speed, remap shortcuts and pause on selected sites. No account or analytics.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "glidewasd@motem.github.io",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "icons": {
+    "48": "icons/glide.svg",
+    "96": "icons/glide.svg"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "GlideWASD",
+    "default_popup": "panel.html",
+    "default_icon": "icons/glide.svg"
+  },
+  "background": {
+    "scripts": [
+      "worker.js"
+    ]
+  },
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "model.js",
+        "motion.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
